@@ -1,0 +1,47 @@
+# Python program for Vacuum Cleaner Problem
+# Using Simple Reflex Agent
+
+def vacuum_cleaner(location, room_A, room_B):
+
+    print("Initial State:")
+    print("Location:", location)
+    print("Room A:", room_A)
+    print("Room B:", room_B)
+    print()
+
+    while room_A == "Dirty" or room_B == "Dirty":
+
+        if location == "A":
+
+            if room_A == "Dirty":
+                print("Vacuum is cleaning Room A")
+                room_A = "Clean"
+            else:
+                print("Room A is clean")
+                print("Moving to Room B")
+                location = "B"
+
+        elif location == "B":
+
+            if room_B == "Dirty":
+                print("Vacuum is cleaning Room B")
+                room_B = "Clean"
+            else:
+                print("Room B is clean")
+                print("Moving to Room A")
+                location = "A"
+
+    print("\nAll rooms are clean!")
+    print("Final State:")
+    print("Location:", location)
+    print("Room A:", room_A)
+    print("Room B:", room_B)
+
+
+# Initial conditions
+location = "A"
+room_A = "Dirty"
+room_B = "Dirty"
+
+# Run the vacuum cleaner
+vacuum_cleaner(location, room_A, room_B)
