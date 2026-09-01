@@ -1,0 +1,32 @@
+# Python program to implement Depth First Search (DFS)
+
+def dfs(graph, node, visited):
+    # Mark the node as visited
+    visited.add(node)
+
+    print(node, end=" ")
+
+    # Visit all unvisited neighbours
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            dfs(graph, neighbour, visited)
+
+
+# Graph
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': [],
+    'F': []
+}
+
+# Set to store visited nodes
+visited = set()
+
+# Starting node
+start_node = 'A'
+
+print("DFS Traversal:")
+dfs(graph, start_node, visited)
