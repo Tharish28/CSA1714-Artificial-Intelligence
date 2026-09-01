@@ -1,0 +1,69 @@
+# Python program to implement A* Algorithm
+
+import heapq
+
+def a_star(graph, heuristic, start, goal):
+    # Priority queue: (f_cost, g_cost, node, path)
+    queue = [(heuristic[start], 0, start, [start])]
+
+    visited = set()
+
+    while queue:
+        f_cost, g_cost, current, path = heapq.heappop(queue)
+
+        # If goal is reached
+        if current == goal:
+            return path, g_cost
+
+        if current in visited:
+            continue
+
+        visited.add(current)
+
+        # Explore neighbours
+        for neighbour, cost in graph[current]:
+            if neighbour not in visited:
+                new_g_cost = g_cost + cost
+                new_f_cost = new_g_cost + heuristic[neighbour]
+
+                heapq.heappush(
+                    queue,
+                    (new_f_cost, new_g_cost, neighbour, path + [neighbour])
+                )
+
+    return None, float('inf')
+
+
+# Graph
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('A', 1), ('C', 2), ('D', 5)],
+    'C': [('A', 4), ('B', 2), ('D', 1)],
+    'D': [('B', 5), ('C', 1), ('E', 3)],
+    'E': [('D', 3)]
+}
+
+# Heuristic values
+heuristic = {
+    'A': 7,
+    'B': 6,
+    'C': 2,
+    'D': 1,
+    'E': 0
+}
+
+# Start and goal nodes
+start = 'A'
+goal = 'E'
+
+# Run A* algorithm
+path, cost = a_star(graph, heuristic, start, goal)
+
+# Display result
+if path:
+    print("A* Algorithm")
+    print("------------")
+    print("Path:", " -> ".join(path))
+    print("Total Cost:", cost)
+else:
+    print("No path found.")
