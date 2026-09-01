@@ -1,0 +1,92 @@
+# Python program to solve Missionaries and Cannibals Problem
+# Using Breadth First Search (BFS)
+
+from collections import deque
+
+def is_valid(m_left, c_left, m_right, c_right):
+    # Missionaries and cannibals should be non-negative
+    if m_left < 0 or c_left < 0 or m_right < 0 or c_right < 0:
+        return False
+
+    # On the left side
+    if m_left > 0 and m_left < c_left:
+        return False
+
+    # On the right side
+    if m_right > 0 and m_right < c_right:
+        return False
+
+    return True
+
+
+def solve():
+    # State: (missionaries_left, cannibals_left, boat_position)
+    # Boat position: 0 = Left, 1 = Right
+
+    start = (3, 3, 0)
+    goal = (0, 0, 1)
+
+    queue = deque([(start, [start])])
+    visited = {start}
+
+    # Possible combinations of people in the boat
+    moves = [
+        (1, 0),  # 1 Missionary
+        (2, 0),  # 2 Missionaries
+        (0, 1),  # 1 Cannibal
+        (0, 2),  # 2 Cannibals
+        (1, 1)   # 1 Missionary and 1 Cannibal
+    ]
+
+    while queue:
+        state, path = queue.popleft()
+
+        if state == goal:
+            print("Solution found:\n")
+
+            for i, s in enumerate(path):
+                side = "Left" if s[2] == 0 else "Right"
+                print(
+                    "Step", i,
+                    ": Missionaries =", s[0],
+                    ", Cannibals =", s[1],
+                    ", Boat =", side
+                )
+
+            return
+
+        m_left, c_left, boat = state
+        m_right = 3 - m_left
+        c_right = 3 - c_left
+
+        for m, c in moves:
+
+            if boat == 0:
+                # Boat moves from left to right
+                new_m_left = m_left - m
+                new_c_left = c_left - c
+                new_boat = 1
+            else:
+                # Boat moves from right to left
+                new_m_left = m_left + m
+                new_c_left = c_left + c
+                new_boat = 0
+
+            new_m_right = 3 - new_m_left
+            new_c_right = 3 - new_c_left
+
+            new_state = (new_m_left, new_c_left, new_boat)
+
+            if is_valid(
+                new_m_left, new_c_left,
+                new_m_right, new_c_right
+            ) and new_state not in visited:
+
+                visited.add(new_state)
+                queue.append((new_state, path + [new_state]))
+
+    print("No solution exists.")
+
+
+# Run the program
+solve()
