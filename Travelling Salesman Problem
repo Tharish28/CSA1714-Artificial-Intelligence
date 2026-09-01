@@ -1,0 +1,52 @@
+# Python program to implement Travelling Salesman Problem
+# Using Brute Force
+
+from itertools import permutations
+
+# Distance matrix
+graph = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+# Number of cities
+n = len(graph)
+
+# Starting city
+start = 0
+
+# Store minimum cost and best path
+min_cost = float('inf')
+best_path = []
+
+# Generate all possible routes
+cities = list(range(1, n))
+
+for path in permutations(cities):
+    current_path = [start] + list(path) + [start]
+
+    cost = 0
+
+    # Calculate total distance
+    for i in range(len(current_path) - 1):
+        cost += graph[current_path[i]][current_path[i + 1]]
+
+    # Check for minimum cost
+    if cost < min_cost:
+        min_cost = cost
+        best_path = current_path
+
+# Display result
+print("Travelling Salesman Problem")
+print("---------------------------")
+
+print("Minimum Cost:", min_cost)
+
+print("Best Path:", end=" ")
+
+for city in best_path:
+    print(city + 1, end=" ")
+
+print()
